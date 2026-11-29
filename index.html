@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>Team Carneglia | Home Valuation Conversion Diagnostic</title>
+<style>
+:root {
+  --navy:#0F172A;
+  --gold:#C5A46D;
+  --cream:#F7F5EF;
+  --white:#FFFFFF;
+  --ink:#202938;
+  --muted:#737B87;
+  --line:#E7E3DA;
+  --soft:#F2EFE8;
+  --success:#476B59;
+  --warning:#8B6736;
+  --danger:#A34D45;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial, Helvetica, sans-serif;
+  line-height:1.6;
+}
+.page {
+  width:min(100% - 32px, 760px);
+  margin:0 auto;
+  padding:34px 0 60px;
+}
+.topline {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+.brand {
+  color:var(--navy);
+  font-family:Georgia,serif;
+  font-size:18px;
+  letter-spacing:.02em;
+}
+.brand span {
+  display:block;
+  color:var(--muted);
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  margin-top:3px;
+}
+.eyebrow {
+  color:#987B4F;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.hero { padding:42px 0 28px; }
+h1 {
+  margin:12px 0 14px;
+  color:var(--navy);
+  font-family:Georgia,serif;
+  font-size:clamp(34px,7vw,51px);
+  font-weight:400;
+  letter-spacing:-.035em;
+  line-height:1.12;
+}
+.hero p {
+  max-width:610px;
+  color:#5F6875;
+  font-size:15px;
+  margin:0;
+}
+.rule {
+  width:54px;
+  height:2px;
+  background:var(--gold);
+  margin:24px 0;
+}
+.context {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:16px 18px;
+  background:rgba(255,255,255,.58);
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:#596270;
+  font-size:13px;
+}
+.context-mark {
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+  margin-top:7px;
+  border-radius:50%;
+  background:var(--gold);
+}
+.section-head { margin:34px 0 17px; }
+.section-head h2 {
+  margin:0 0 5px;
+  color:var(--navy);
+  font-family:Georgia,serif;
+  font-size:25px;
+  font-weight:400;
+}
+.section-head p {
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+.panel {
+  padding:24px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:0 10px 35px rgba(15,23,42,.035);
+}
+.field {
+  display:grid;
+  grid-template-columns:1fr 145px;
+  gap:16px;
+  align-items:center;
+  padding:17px 0;
+  border-bottom:1px solid #EEECE7;
+}
+.field:first-child { padding-top:2px; }
+.field:last-child { border-bottom:0; padding-bottom:2px; }
+.field-title {
+  color:var(--navy);
+  font-size:14px;
+  font-weight:700;
+}
+.field-note {
+  display:block;
+  margin-top:3px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:400;
+}
+input[type="number"] {
+  width:100%;
+  min-width:0;
+  padding:12px 11px;
+  border:1px solid #DCD8CF;
+  border-radius:6px;
+  background:#FEFDFC;
+  color:var(--navy);
+  font-size:16px;
+  font-variant-numeric:tabular-nums;
+  outline:none;
+}
+input[type="number"]:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(197,164,109,.14);
+}
+.helper {
+  margin:15px 0 0;
+  color:var(--muted);
+  font-size:11px;
+}
+.error {
+  display:none;
+  margin:17px 0 0;
+  padding:12px 14px;
+  border:1px solid #E8D1C9;
+  border-radius:6px;
+  background:#FBF3F0;
+  color:#8A443D;
+  font-size:13px;
+}
+.primary {
+  width:100%;
+  margin-top:22px;
+  padding:16px 20px;
+  border:0;
+  border-radius:5px;
+  background:var(--navy);
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .2s ease, transform .2s ease;
+}
+.primary:hover { background:#1B2A43; }
+.primary:active { transform:translateY(1px); }
+.result {
+  display:none;
+  margin-top:18px;
+  padding:25px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-top:3px solid var(--gold);
+  border-radius:9px;
+  box-shadow:0 14px 38px rgba(15,23,42,.055);
+  scroll-margin-top:18px;
+}
+.result.show { display:block; animation:reveal .35s ease both; }
+@keyframes reveal {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.result-kicker {
+  color:#987B4F;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.result h2 {
+  margin:7px 0 18px;
+  color:var(--navy);
+  font-family:Georgia,serif;
+  font-size:27px;
+  font-weight:400;
+}
+.weakest {
+  padding:18px;
+  border-radius:7px;
+  background:var(--soft);
+}
+.weakest-label {
+  color:#7C6A4E;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.weakest-name {
+  margin:8px 0 3px;
+  color:var(--navy);
+  font-size:18px;
+  font-weight:700;
+}
+.metrics {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:14px;
+}
+.metric {
+  padding:13px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:6px;
+}
+.metric strong {
+  display:block;
+  color:var(--navy);
+  font-family:Georgia,serif;
+  font-size:27px;
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+}
+.metric span {
+  color:var(--muted);
+  font-size:11px;
+}
+.result-section { margin-top:22px; }
+.result-section h3 {
+  margin:0 0 7px;
+  color:var(--navy);
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:400;
+}
+.result-section p {
+  margin:0;
+  color:#626B77;
+  font-size:13px;
+}
+.stage-list { margin-top:10px; }
+.stage-row {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid #EEECE7;
+  font-size:12px;
+}
+.stage-row:last-child { border-bottom:0; }
+.stage-row span:first-child { color:#596270; }
+.stage-row strong {
+  color:var(--navy);
+  font-variant-numeric:tabular-nums;
+}
+.next-step {
+  margin-top:20px;
+  padding:16px 17px;
+  border-left:2px solid var(--gold);
+  background:#FAF8F3;
+}
+.next-step strong {
+  display:block;
+  margin-bottom:5px;
+  color:var(--navy);
+  font-size:12px;
+}
+.next-step p {
+  margin:0;
+  color:#626B77;
+  font-size:13px;
+}
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+.action {
+  display:block;
+  width:100%;
+  padding:14px 12px;
+  border:1px solid var(--navy);
+  border-radius:5px;
+  background:var(--navy);
+  color:#fff;
+  text-align:center;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.07em;
+  cursor:pointer;
+}
+.action.secondary {
+  background:#fff;
+  color:var(--navy);
+}
+.action:hover { opacity:.88; }
+.disclaimer {
+  margin-top:17px !important;
+  color:#858B93 !important;
+  font-size:10px !important;
+  line-height:1.6;
+}
+.privacy {
+  margin-top:25px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  color:#858B93;
+  font-size:11px;
+  line-height:1.7;
+}
+.footer {
+  margin-top:30px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  color:#969BA2;
+  font-size:10px;
+  text-align:center;
+  letter-spacing:.04em;
+}
+@media(max-width:540px) {
+  .page { width:min(100% - 24px,760px); padding-top:22px; }
+  .hero { padding-top:34px; }
+  .panel { padding:17px; }
+  .field { grid-template-columns:1fr 112px; gap:10px; }
+  .field-title { font-size:13px; }
+  .result { padding:19px; }
+  .actions { grid-template-columns:1fr; }
+  .metrics { gap:9px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="topline">
+    <div class="brand">Team Carneglia<span>NorthGroup Real Estate</span></div>
+    <div class="eyebrow">Private diagnostic</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Seller conversion review</div>
+    <h1>From Home Valuation to Signed Listing.</h1>
+    <p>
+      A short diagnostic to see how homeowner valuation requests move
+      through first contact, seller conversations, pricing consultations,
+      and signed listing agreements.
+    </p>
+    <div class="rule"></div>
+    <div class="context">
+      <span class="context-mark"></span>
+      <span>
+        Use one reporting period and count the same group of valuation
+        requests at each stage. Enter the number of requests that reached
+        each step at least once.
+      </span>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Enter your cohort numbers</h2>
+      <p>Use whole numbers. Do not include names, emails, or property addresses.</p>
+    </div>
+
+    <div class="panel">
+      <div class="field">
+        <label class="field-title" for="s1">
+          01. Home Valuation Requests
+          <span class="field-note">Total requests received in the period</span>
+        </label>
+        <input id="s1" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 80">
+      </div>
+
+      <div class="field">
+        <label class="field-title" for="s2">
+          02. Successfully Contacted
+          <span class="field-note">Requests where direct contact was established</span>
+        </label>
+        <input id="s2" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 64">
+      </div>
+
+      <div class="field">
+        <label class="field-title" for="s3">
+          03. Two-Way Seller Conversations
+          <span class="field-note">A genuine exchange about the owner's plans</span>
+        </label>
+        <input id="s3" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 42">
+      </div>
+
+      <div class="field">
+        <label class="field-title" for="s4">
+          04. Pricing Consultations Booked
+          <span class="field-note">A specific appointment to review price and selling plan</span>
+        </label>
+        <input id="s4" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 25">
+      </div>
+
+      <div class="field">
+        <label class="field-title" for="s5">
+          05. Signed Listing Agreements
+          <span class="field-note">Agreements signed from this same cohort</span>
+        </label>
+        <input id="s5" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 12">
+      </div>
+
+      <p class="helper">
+        Each later stage must be equal to or lower than the stage before it.
+        Count each request once per stage.
+      </p>
+
+      <div class="error" id="error" role="alert" aria-live="polite"></div>
+
+      <button class="primary" id="reveal" type="button">
+        Reveal My Conversion Gap
+      </button>
+    </div>
+  </section>
+
+  <section class="result" id="result" aria-live="polite" aria-labelledby="resultTitle">
+    <div class="result-kicker">Your diagnostic result</div>
+    <h2 id="resultTitle">Conversion snapshot</h2>
+
+    <div class="weakest">
+      <div class="weakest-label">Weakest transition</div>
+      <div class="weakest-name" id="weakestName">—</div>
+      <div class="metrics">
+        <div class="metric">
+          <strong id="weakestRate">—</strong>
+          <span>Transition conversion</span>
+        </div>
+        <div class="metric">
+          <strong id="weakestDrop">—</strong>
+          <span>Did not reach next stage</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-section">
+      <h3>What this means in practice</h3>
+      <p id="meaning">—</p>
+    </div>
+
+    <div class="result-section">
+      <h3>Other stage transitions</h3>
+      <div class="stage-list" id="stageList"></div>
+    </div>
+
+    <div class="next-step">
+      <strong>Calm next step</strong>
+      <p>
+        If you'd like a second set of eyes on how this stage operates in
+        your workflow, reply to my email with your cohort numbers or a quick
+        note — no obligation.
+      </p>
+    </div>
+
+    <div class="actions">
+      <a class="action" id="emailResults" href="#">Email My Results</a>
+      <button class="action secondary" id="copyResults" type="button">
+        Copy Result Summary
+      </button>
+    </div>
+
+    <p class="disclaimer">
+      This is an initial process screen, not a final diagnosis. The lowest
+      conversion rate and the largest numerical drop-off may occur at
+      different stages. A drop-off does not by itself prove a lost client,
+      lost commission, or a process failure.
+    </p>
+  </section>
+
+  <div class="privacy">
+    <strong>Privacy:</strong> All calculations happen locally in this browser.
+    No personal information is requested, uploaded, transmitted, or stored by
+    this page. The email button opens a prepared email on your device; review
+    it and press Send if you choose to share the results.
+  </div>
+
+  <footer class="footer">
+    Prepared by Shard Media · A focused seller-conversion diagnostic
+  </footer>
+</main>
+
+<script>
+(function () {
+  const fields = [
+    { id: "s1", label: "Home Valuation Requests" },
+    { id: "s2", label: "Successfully Contacted" },
+    { id: "s3", label: "Two-Way Seller Conversations" },
+    { id: "s4", label: "Pricing Consultations Booked" },
+    { id: "s5", label: "Signed Listing Agreements" }
+  ];
+
+  const transitions = [
+    {
+      label: "Request → Contact",
+      meaning:
+        "Some valuation requests may not be reaching a successful first contact. Review the time to first response and whether more than one initial contact attempt is made."
+    },
+    {
+      label: "Contact → Conversation",
+      meaning:
+        "Initial contact may be stopping after an estimate or a single message, without opening a two-way discussion about the homeowner's selling plans, timing, and questions."
+    },
+    {
+      label: "Conversation → Appointment",
+      meaning:
+        "A seller conversation may be taking place without a clear next step to book a property review and discuss a specific pricing and selling plan."
+    },
+    {
+      label: "Appointment → Signed",
+      meaning:
+        "The gap may sit after the pricing consultation. Review how the listing value is presented during the appointment and what follow-up takes place before a listing agreement is signed."
+    }
+  ];
+
+  const errorBox = document.getElementById("error");
+  const resultBox = document.getElementById("result");
+  let latestSummary = "";
+
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+    resultBox.classList.remove("show");
+  }
+
+  function clearError() {
+    errorBox.textContent = "";
+    errorBox.style.display = "none";
+  }
+
+  function readValues() {
+    const values = [];
+    for (const field of fields) {
+      const input = document.getElementById(field.id);
+      const raw = input.value.trim();
+
+      if (raw === "") {
+        throw new Error("Please enter a number in all five fields. Use 0 if a stage had no cases.");
+      }
+
+      const value = Number(raw);
+      if (!Number.isFinite(value) || !Number.isInteger(value) || value < 0) {
+        throw new Error("Please use non-negative whole numbers only.");
+      }
+      values.push(value);
+    }
+
+    for (let i = 1; i < values.length; i++) {
+      if (values[i] > values[i - 1]) {
+        throw new Error(
+          fields[i].label + " cannot be greater than " +
+          fields[i - 1].label + ". Check that all figures use the same cohort and period."
+        );
+      }
+    }
+
+    return values;
+  }
+
+  function pct(value) {
+    return (value * 100).toFixed(1) + "%";
+  }
+
+  function buildSummary(values, weakestIndex, rates, drops) {
+    const lines = [
+      "TEAM CARNEGLIA — HOME VALUATION CONVERSION DIAGNOSTIC",
+      "",
+      "Cohort counts:",
+      ...fields.map((field, i) => field.label + ": " + values[i]),
+      "",
+      "Transition results:"
+    ];
+
+    transitions.forEach((transition, i) => {
+      const rateText = rates[i] === null ? "N/A (zero starting count)" : pct(rates[i]);
+      lines.push(
+        transition.label + ": " + rateText +
+        " | Drop-off: " + drops[i]
+      );
+    });
+
+    lines.push("");
+    if (weakestIndex === -1) {
+      lines.push("Weakest transition: Not calculable because there are no starting requests.");
+    } else {
+      lines.push("Weakest transition: " + transitions[weakestIndex].label);
+      lines.push("Conversion: " + pct(rates[weakestIndex]));
+      lines.push("Drop-off: " + drops[weakestIndex]);
+    }
+    lines.push("");
+    lines.push("Note: Screening indicator only; not proof of lost clients or cause.");
+    lines.push("Calculations were performed locally in the browser.");
+    return lines.join("\n");
+  }
+
+  document.getElementById("reveal").addEventListener("click", function () {
+    clearError();
+
+    let values;
+    try {
+      values = readValues();
+    } catch (err) {
+      showError(err.message);
+      return;
+    }
+
+    const rates = [];
+    const drops = [];
+
+    for (let i = 0; i < 4; i++) {
+      rates.push(values[i] === 0 ? null : values[i + 1] / values[i]);
+      drops.push(values[i] - values[i + 1]);
+    }
+
+    let weakestIndex = -1;
+    for (let i = 0; i < rates.length; i++) {
+      if (rates[i] !== null &&
+          (weakestIndex === -1 || rates[i] < rates[weakestIndex])) {
+        weakestIndex = i;
+      }
+    }
+
+    if (weakestIndex === -1) {
+      showError("No transition rate can be calculated because the starting request count is zero. Enter a cohort with at least one valuation request.");
+      return;
+    }
+
+    document.getElementById("weakestName").textContent =
+      transitions[weakestIndex].label;
+    document.getElementById("weakestRate").textContent =
+      pct(rates[weakestIndex]);
+    document.getElementById("weakestDrop").textContent =
+      drops[weakestIndex].toLocaleString("en-US");
+
+    document.getElementById("meaning").textContent =
+      transitions[weakestIndex].meaning;
+
+    const list = document.getElementById("stageList");
+    list.innerHTML = "";
+
+    transitions.forEach((transition, i) => {
+      const row = document.createElement("div");
+      row.className = "stage-row";
+
+      const label = document.createElement("span");
+      label.textContent = transition.label;
+
+      const value = document.createElement("strong");
+      value.textContent =
+        (rates[i] === null ? "N/A" : pct(rates[i])) +
+        " · " + drops[i].toLocaleString("en-US") + " drop-off";
+
+      row.appendChild(label);
+      row.appendChild(value);
+      list.appendChild(row);
+    });
+
+    latestSummary = buildSummary(values, weakestIndex, rates, drops);
+
+    const subject = encodeURIComponent("Team Carneglia — Home Valuation Diagnostic Results");
+    const body = encodeURIComponent(
+      "Hi Shard Media,\n\nHere are my Home Valuation Conversion Diagnostic results:\n\n" +
+      latestSummary +
+      "\n\nI'd be open to a second look at this stage.\n"
+    );
+
+    document.getElementById("emailResults").href =
+      "mailto:shahla@shardmediaagency.com?subject=" + subject + "&body=" + body;
+
+    resultBox.classList.add("show");
+    window.setTimeout(function () {
+      resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  });
+
+  document.getElementById("copyResults").addEventListener("click", async function () {
+    if (!latestSummary) return;
+
+    const button = this;
+    try {
+      await navigator.clipboard.writeText(latestSummary);
+      button.textContent = "Copied";
+      window.setTimeout(function () {
+        button.textContent = "Copy Result Summary";
+      }, 1800);
+    } catch (err) {
+      const temp = document.createElement("textarea");
+      temp.value = latestSummary;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+      button.textContent = "Copied";
+      window.setTimeout(function () {
+        button.textContent = "Copy Result Summary";
+      }, 1800);
+    }
+  });
+})();
+</script>
+</body>
+</html>
